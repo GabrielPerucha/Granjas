@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E2001A"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Granjas"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>Granjas – Mantenimiento</title>
+<style>
+:root{--bg:#f6f3f1;--card:#fff;--tx:#22272e;--mut:#79818b;--ac:#E2001A;--ac2:#b50015;--bd:#ebe6e2;--red:#9b0014;--sh:0 2px 10px rgba(34,39,46,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:inherit;text-decoration:none}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:100px;background:var(--bg);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{position:sticky;top:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px;z-index:5;border-radius:0 0 22px 22px;box-shadow:0 4px 16px rgba(226,0,26,.28)}
+.top h1{font-size:19px;font-weight:700;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.top.hero{padding:20px 18px 22px;align-items:flex-start}
+.top.hero h1{font-size:26px;white-space:normal}
+.top.hero .sub{font-size:13px;opacity:.85;font-weight:400;margin-top:2px}
+.icon-btn{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none;transition:background .15s}
+.icon-btn:active{background:rgba(255,255,255,.35)}
+.pad{padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px;display:block;box-shadow:var(--sh)}
+a.card{transition:transform .12s,box-shadow .12s}
+a.card:active{transform:scale(.985)}
+@media(hover:hover){a.card:hover{box-shadow:0 6px 18px rgba(34,39,46,.12)}}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--tx);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(226,0,26,.12)}
+input:disabled{background:#f1eeec;color:var(--mut)}
+#q{padding-left:42px;border-radius:30px;box-shadow:var(--sh);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2379818b' stroke-width='2.2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px center}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin:14px 0 5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+h2{margin:0 0 6px;font-size:19px}
+h3{margin:22px 2px 10px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-weight:700;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;cursor:pointer;margin-top:10px;box-shadow:0 3px 10px rgba(226,0,26,.25);transition:transform .1s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:#fff;color:var(--tx);box-shadow:none;border:1.5px solid var(--bd)}
+.btn.danger{background:#fff;color:var(--red);border:1.5px solid #e9c3c8;box-shadow:none}
+#c-yes.danger{background:var(--red);color:#fff;border:0}
+.btn.big{padding:18px;font-size:18px}
+.btn.wz{background:linear-gradient(135deg,#3fd0ff,#1fb4ec);color:#06324b;box-shadow:0 3px 10px rgba(31,180,236,.3)}
+.btn:disabled,.btn.off{opacity:.4;pointer-events:none}
+.row{display:flex;gap:10px;align-items:center}
+.row.end{justify-content:flex-end}
+.row .btn{margin-top:10px}
+.mut{color:var(--mut);font-size:14px}
+.fcard{display:flex;align-items:center;gap:12px;border-left:5px solid var(--ac)}
+.fmain{flex:1;min-width:0}
+.fname{font-weight:700;font-size:17px}
+.chip{display:inline-block;background:#f4efec;border-radius:20px;padding:2px 10px;font-size:12px;color:var(--mut);font-weight:600;margin-top:6px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:90px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.dot.sm{width:11px;height:11px;box-shadow:none}
+.rcard{position:relative;display:flex;align-items:center;gap:14px;padding-right:42px}
+.rcard .dot{position:absolute;top:14px;right:14px}
+.rimg{width:60px;height:60px;border-radius:16px;background:linear-gradient(145deg,#f3efec,#e6e0dc);flex:none;display:flex;align-items:center;justify-content:center}
+.rimg svg{width:46px;height:46px}
+.rimg.lg{width:104px;height:104px;border-radius:26px}.rimg.lg svg{width:80px;height:80px}
+.rtitle{font-weight:600}
+.fab{position:fixed;bottom:20px;right:max(18px,calc(50% - 262px));background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:32px;padding:16px 24px;font:inherit;font-weight:700;box-shadow:0 6px 20px rgba(226,0,26,.4);cursor:pointer;z-index:6}
+.fab:active{transform:scale(.96)}
+.hint{font-size:13px;margin-top:5px;color:var(--mut)}.hint.ok{color:#1e9150}.hint.bad{color:var(--red)}
+.err{color:var(--red);font-size:14px;margin-top:8px}
+.seg{display:flex;gap:8px;margin-top:6px}
+.seg button{flex:1;border:1.5px solid var(--bd);background:#fff;border-radius:14px;padding:12px 4px;font:inherit;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:var(--sh);color:var(--mut)}
+.seg button.on{border-color:var(--ac);background:#fff3f4;font-weight:700;color:var(--tx)}
+.kv{margin:6px 0}.kv b{color:var(--mut);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#f4efec;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600;margin-top:8px}
+#overlay,#overlay2{position:relative;z-index:50}
+.backdrop{position:fixed;inset:0;background:rgba(25,20,20,.5);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:50;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#overlay2 .backdrop{z-index:60;align-items:center}
+.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px)}to{transform:none}}
+.modal.small{border-radius:22px;margin:16px}
+@media(min-width:600px){.backdrop{align-items:center}.modal{border-radius:24px}}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#22272e;color:#fff;padding:11px 18px;border-radius:24px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:70;max-width:90vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#toast.on{opacity:1}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ac);font-size:14px;font-weight:600}
+.logrow{border-left:4px solid #e3dcd8}
+.logrow .when{font-size:12px;color:var(--mut);margin-bottom:2px}
+.snap{background:#f8f5f3;border-radius:12px;padding:12px;margin-top:8px;font-size:14px}
+.snap .sub{border-top:1px solid var(--bd);margin-top:10px;padding-top:10px}
+.empty{text-align:center;padding:30px 16px;color:var(--mut)}
+.empty .big{font-size:42px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay"></div>
+<div id="overlay2"></div>
+<div id="toast"></div>
+<input type="file" id="impfile" accept=".json,application/json" style="display:none">
+<script>
+const KEY='granjas_app_v1';
+const ROBOTS={Vector:['V1','V2 Next'],Collector:['V1','V2']};
+const STATUS={ok:{label:'Funcionando',color:'#22a35a'},standby:{label:'En espera',color:'#e0a800'},stop:{label:'Parado',color:'#d93a3a'}};
+const FIELD={id:'ID',type:'Robot',version:'Versión',nick:'Apodo',installDate:'Fecha de instalación',status:'Estado',obs:'Observaciones',name:'Nombre',town:'Pueblo',loc:'Ubicación'};
+const ICON={farm_add:'➕',robot_add:'➕',farm_edit:'✏️',robot_edit:'✏️',robot_status:'🚦',farm_delete:'🗑️',robot_delete:'🗑️',restore:'♻️',data:'💾'};
+
+let db=load();
+let q='';
+let draft=null;
+let modalCtx=null;
+
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.farms))return Object.assign({farms:[],log:[],nextRobot:1},d);}catch(e){}
+  return {farms:[],log:[],nextRobot:1};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast('⚠️ No se pudieron guardar los datos');}}
+const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const clone=o=>JSON.parse(JSON.stringify(o));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200);}
+function fmtDate(s){if(!s)return '';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y;}
+function fmtTs(ts){return new Date(ts).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function ago(s){
+  if(!s)return '';const a=new Date(s+'T00:00:00'),n=new Date();
+  let m=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();if(n.getDate()<a.getDate())m--;
+  if(m<0)return '';const y=Math.floor(m/12),mm=m%12,p=[];
+  if(y)p.push(y+(y>1?' años':' año'));if(mm)p.push(mm+(mm>1?' meses':' mes'));
+  return p.length?'hace '+p.join(' y '):'menos de 1 mes';
+}
+function fv(k,v){if(k==='status')return (STATUS[v]||{}).label||v;if(k==='installDate')return fmtDate(v);return v;}
+
+/* ---------- datos ---------- */
+const findFarm=id=>db.farms.find(f=>f.id===id);
+const findRobot=(f,u)=>f&&f.robots.find(r=>r.uid===u);
+const robotTitle=r=>r.type+' '+r.version+(r.nick?' - '+r.nick:'');
+function idExists(id,exceptUid){return db.farms.some(f=>f.robots.some(r=>r.id===id&&r.uid!==exceptUid));}
+function nextRobotId(){let id;do{id='R-'+String(db.nextRobot++).padStart(4,'0');}while(idExists(id));return id;}
+function addLog(action,text,snapshot){db.log.unshift({id:uid(),ts:Date.now(),action,text,snapshot:snapshot?clone(snapshot):null});}
+
+function parseLoc(s){
+  s=(s||'').trim();if(!s)return null;
+  let t=s;try{t=decodeURIComponent(s);}catch(e){}
+  let m=t.match(/^(-?\d{1,2}(?:\.\d+)?)\s*(?:,|;|\s)\s*(-?\d{1,3}(?:\.\d+)?)$/)
+     ||t.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)
+     ||t.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)
+     ||t.match(/[?&](?:q|ll|query|destination|daddr|center|sll)=(-?\d+(?:\.\d+)?)[,+ ](-?\d+(?:\.\d+)?)/);
+  if(!m)return null;
+  const a=Number(m[1]),b=Number(m[2]);
+  if(!isFinite(a)||!isFinite(b)||Math.abs(a)>90||Math.abs(b)>180)return null;
+  return {lat:Math.round(a*1e6)/1e6,lng:Math.round(b*1e6)/1e6};
+}
+
+/* ---------- imágenes genéricas ---------- */
+function robotImg(type){
+  const svg=type==='Vector'
+   ?'<svg viewBox="0 0 64 64"><rect x="9" y="26" width="38" height="20" rx="6" fill="#5b7c99"/><rect x="48" y="21" width="6" height="30" rx="2" fill="#8fa9c0"/><rect x="15" y="19" width="15" height="9" rx="3" fill="#7d99b3"/><circle cx="19" cy="48" r="6" fill="#333"/><circle cx="39" cy="48" r="6" fill="#333"/><circle cx="19" cy="48" r="2.5" fill="#bbb"/><circle cx="39" cy="48" r="2.5" fill="#bbb"/></svg>'
+   :'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="23" ry="12" fill="#4f6b43"/><ellipse cx="32" cy="35" rx="23" ry="12" fill="#8fb07d"/><circle cx="32" cy="33" r="6" fill="#3e5a33"/><rect x="8" y="44" width="48" height="4" rx="2" fill="#444"/><circle cx="14" cy="50" r="3" fill="#333"/><circle cx="50" cy="50" r="3" fill="#333"/></svg>';
+  return svg;
+}
+const dot=(st,sm)=>'<span class="dot'+(sm?' sm':'')+'" style="background:'+(STATUS[st]||STATUS.ok).color+'" title="'+(STATUS[st]||STATUS.ok).label+'"></span>';
+
+/* ---------- modales ---------- */
+function showModal(html){$('overlay').innerHTML='<div class="backdrop"><div class="modal">'+html+'</div></div>';}
+function closeModal(){$('overlay').innerHTML='';}
+function closeAll(){$('overlay').innerHTML='';$('overlay2').innerHTML='';}
+function confirmDialog(msg,yes,no,danger){
+  return new Promise(res=>{
+    const o=$('overlay2');
+    o.innerHTML='<div class="backdrop"><div class="modal small"><p>'+esc(msg)+'</p><div class="row end"><button class="btn sec" id="c-no">'+(no||'No')+'</button><button class="btn'+(danger?' danger':'')+'" id="c-yes">'+(yes||'Sí')+'</button></div></div></div>';
+    $('c-no').onclick=()=>{o.innerHTML='';res(false);};
+    $('c-yes').onclick=()=>{o.innerHTML='';res(true);};
+  });
+}
+
+/* ---------- router ---------- */
+function setView(h){$('app').innerHTML=h;window.scrollTo(0,0);}
+function route(){
+  closeAll();
+  const p=location.hash.slice(1).split('/').filter(Boolean);
+  if(!(p[0]==='new'||p[0]==='edit'))draft=null;
+  const v=p[0];
+  if(!v)return viewHome();
+  if(v==='new')return viewFarmForm(null);
+  if(v==='edit')return viewFarmForm(p[1]);
+  if(v==='farm')return viewFarm(p[1]);
+  if(v==='robot')return viewRobot(p[1],p[2]);
+  if(v==='history')return viewHistory();
+  location.hash='#/';
+}
+window.addEventListener('hashchange',route);
+const go=h=>{location.hash=h;};
+
+/* ---------- inicio ---------- */
+function viewHome(){
+  setView('<div class="top hero"><div style="flex:1"><h1>Granjas</h1><div class="sub">'+db.farms.length+' granjas · '+db.farms.reduce((n,f)=>n+f.robots.length,0)+' robots</div></div><button class="icon-btn" title="Historial" onclick="go(\'#/history\')">🕘</button></div>'
+  +'<div class="pad"><input id="q" type="search" placeholder="Buscar granja por nombre…" value="'+esc(q)+'" oninput="q=this.value;renderList()">'
+  +'<div id="list" style="margin-top:12px"></div>'
+  +'<div class="card"><h2 style="font-size:15px">Datos</h2><div class="row"><button class="btn sec" onclick="exportData()">⬇️ Exportar copia</button><button class="btn sec" onclick="$(\'impfile\').click()">⬆️ Importar</button></div>'
+  +'<button class="btn sec" onclick="loadDemo()">🧪 Cargar 3 granjas de prueba</button></div></div>'
+  +'<button class="fab" onclick="newFarm()">+ Añadir granja</button>');
+  renderList();
+}
+function renderList(){
+  const t=norm(q.trim());
+  const fs=db.farms.filter(f=>!t||norm(f.name).includes(t)||norm(f.town).includes(t)).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+  let h;
+  if(fs.length)h=fs.map(f=>'<a class="card fcard" href="#/farm/'+f.id+'"><div class="fmain"><div class="fname">'+esc(f.name)+'</div><div class="mut">📍 '+(esc(f.town)||'Sin ubicación')+'</div><span class="chip">🤖 '+f.robots.length+' robot'+(f.robots.length===1?'':'s')+'</span></div><div class="dots">'+f.robots.map(r=>dot(r.status,true)).join('')+'</div></a>').join('');
+  else h='<div class="empty"><div class="big">'+(db.farms.length?'🔍':'🐄')+'</div>'+(db.farms.length?'Ninguna granja coincide con la búsqueda.':'Todavía no hay granjas.<br>Pulsa «+ Añadir granja» o carga las de prueba abajo.')+'</div>';
+  $('list').innerHTML=h;
+}
+function newFarm(){draft=null;go('#/new');}
+
+/* ---------- formulario granja ---------- */
+function viewFarmForm(fid){
+  const edit=fid?findFarm(fid):null;
+  if(fid&&!edit){go('#/');return;}
+  if(!draft||draft.fid!==(fid||null)){
+    draft=edit?{fid:fid,name:edit.name,town:edit.town,loc:edit.locText||'',obs:edit.obs||'',robots:[]}:{fid:null,name:'',town:'',loc:'',obs:'',robots:[]};
+  }
+  let robots='';
+  if(!edit){
+    robots='<h3>Robots</h3>'+draft.robots.map(r=>'<div class="card rcard" style="padding-right:14px"><div class="rimg">'+robotImg(r.type)+'</div><div class="rtitle" style="flex:1">'+esc(robotTitle(r))+'</div><button class="icon-btn" style="background:#e8ecf1;color:#222" onclick="editDraftRobot(\''+r.uid+'\')">✏️</button><button class="icon-btn" style="background:#e8ecf1;color:#222" onclick="delDraftRobot(\''+r.uid+'\')">✕</button></div>').join('')
+      +'<button class="btn sec" onclick="addDraftRobot()">+ Añadir robot</button>';
+  }
+  setView('<div class="top"><button class="icon-btn" onclick="history.back()">←</button><h1>'+(edit?'Editar granja':'Nueva granja')+'</h1></div><div class="pad">'
+   +'<label>Nombre de la granja *</label><input id="f-name" value="'+esc(draft.name)+'">'
+   +'<label>Pueblo / zona</label><input id="f-town" value="'+esc(draft.town)+'" placeholder="p. ej. Lalín">'
+   +'<label>Ubicación (enlace de Google Maps o coordenadas)</label><input id="f-loc" value="'+esc(draft.loc)+'" placeholder="42.66, -8.11 o enlace de Maps" oninput="hintLoc()">'
+   +'<div id="loc-hint" class="hint"></div>'
+   +'<label>Observaciones</label><textarea id="f-obs">'+esc(draft.obs)+'</textarea>'
+   +robots
+   +'<div id="f-err" class="err"></div>'
+   +'<button class="btn" onclick="saveFarm()">Guardar granja</button><button class="btn sec" onclick="history.back()">Cancelar</button></div>');
+  hintLoc();
+}
+function hintLoc(){
+  const v=$('f-loc').value.trim(),h=$('loc-hint');
+  if(!v){h.className='hint';h.textContent='Opcional, pero hace falta para el botón IR.';return;}
+  const p=parseLoc(v);
+  if(p){h.className='hint ok';h.textContent='✓ Coordenadas: '+p.lat+', '+p.lng;}
+  else{h.className='hint bad';h.textContent='✗ No puedo sacar coordenadas de esto. Si es un enlace corto (maps.app.goo.gl), ábrelo en el navegador y copia la URL larga, o pega las coordenadas.';}
+}
+function syncDraft(){if($('f-name')){draft.name=$('f-name').value;draft.town=$('f-town').value;draft.loc=$('f-loc').value;draft.obs=$('f-obs').value;}}
+function addDraftRobot(){syncDraft();openRobotModal(null,d=>{draft.robots.push(Object.assign({uid:uid()},d));viewFarmForm(draft.fid);});}
+function editDraftRobot(u){syncDraft();const r=draft.robots.find(x=>x.uid===u);openRobotModal(r,d=>{Object.assign(r,d);viewFarmForm(draft.fid);});}
+function delDraftRobot(u){syncDraft();draft.robots=draft.robots.filter(x=>x.uid!==u);viewFarmForm(draft.fid);}
+function saveFarm(){
+  syncDraft();
+  const name=draft.name.trim(),town=draft.town.trim(),loc=draft.loc.trim(),obs=draft.obs.trim();
+  const err=m=>{$('f-err').textContent=m;};
+  if(!name){err('El nombre es obligatorio.');return;}
+  const p=parseLoc(loc);
+  if(loc&&!p){err('La ubicación no es válida. Revisa el enlace o las coordenadas.');return;}
+  if(!draft.fid){
+    const f={id:uid(),name,town,locText:loc,lat:p?p.lat:null,lng:p?p.lng:null,obs,robots:[],createdAt:Date.now()};
+    draft.robots.forEach(r=>{f.robots.push(Object.assign({},r,{id:nextRobotId(),createdAt:Date.now()}));});
+    db.farms.push(f);
+    addLog('farm_add','Granja añadida: '+name,{kind:'farm',farm:f});
+    f.robots.forEach(r=>addLog('robot_add','Robot añadido: '+robotTitle(r)+' ('+r.id+') en '+name,{kind:'robot',farmId:f.id,farmName:name,robot:r}));
+    save();draft=null;go('#/farm/'+f.id);
+  }else{
+    const f=findFarm(draft.fid);
+    const nw={name,town,loc:loc,obs},old={name:f.name,town:f.town,loc:f.locText||'',obs:f.obs||''};
+    const before={},after={};
+    for(const k in nw){if(nw[k]!==old[k]){before[k]=old[k];after[k]=nw[k];}}
+    f.name=name;f.town=town;f.locText=loc;f.lat=p?p.lat:null;f.lng=p?p.lng:null;f.obs=obs;
+    if(Object.keys(before).length)addLog('farm_edit','Granja editada: '+name+' · cambios: '+Object.keys(before).map(k=>FIELD[k]).join(', '),{kind:'edit',before,after});
+    save();draft=null;go('#/farm/'+f.id);
+  }
+}
+
+/* ---------- ficha granja ---------- */
+function viewFarm(fid){
+  const f=findFarm(fid);if(!f){go('#/');return;}
+  const hasLoc=f.lat!=null;
+  setView('<div class="top"><button class="icon-btn" onclick="go(\'#/\')">←</button><h1>'+esc(f.name)+'</h1><button class="icon-btn" title="Editar" onclick="go(\'#/edit/'+f.id+'\')">✏️</button></div><div class="pad">'
+  +'<div class="card"><div class="fname" style="font-size:20px">'+esc(f.name)+'</div><div class="mut">📍 '+(esc(f.town)||'Sin pueblo indicado')+'</div>'
+  +'<button class="btn big'+(hasLoc?'':' off')+'" onclick="openNav(\''+f.id+'\')">🧭 IR</button>'
+  +(hasLoc?'<div class="hint">'+f.lat+', '+f.lng+'</div>':'<div class="hint">Sin ubicación guardada. Edita la granja para añadirla.</div>')+'</div>'
+  +'<label>Observaciones</label><textarea id="fobs" onblur="saveFarmObs(\''+f.id+'\',this.value)" placeholder="Notas de la granja…">'+esc(f.obs||'')+'</textarea>'
+  +'<h3>Robots ('+f.robots.length+')</h3>'
+  +(f.robots.length?f.robots.map(r=>'<a class="card rcard" href="#/robot/'+f.id+'/'+r.uid+'"><div class="rimg">'+robotImg(r.type)+'</div><div class="rtitle">'+esc(robotTitle(r))+'</div>'+dot(r.status)+'</a>').join(''):'<div class="card mut" style="text-align:center">Esta granja no tiene robots.</div>')
+  +'<button class="btn sec" onclick="addRobotToFarm(\''+f.id+'\')">+ Añadir robot</button>'
+  +'<button class="btn danger" style="margin-top:30px" onclick="deleteFarm(\''+f.id+'\')">Eliminar granja</button></div>');
+}
+function saveFarmObs(fid,val){
+  const f=findFarm(fid);if(!f)return;val=val.trim();
+  if(val===(f.obs||''))return;
+  const old=f.obs||'';f.obs=val;
+  addLog('farm_edit','Observaciones editadas en '+f.name,{kind:'edit',before:{obs:old},after:{obs:val}});
+  save();toast('Observaciones guardadas');
+}
+function openNav(fid){
+  const f=findFarm(fid);if(!f||f.lat==null)return;
+  const g='https://www.google.com/maps/dir/?api=1&destination='+f.lat+','+f.lng+'&travelmode=driving';
+  const w='https://waze.com/ul?ll='+f.lat+','+f.lng+'&navigate=yes';
+  showModal('<h2>Ir a '+esc(f.name)+'</h2><p class="mut">¿Con qué app quieres la ruta?</p>'
+   +'<a class="btn big" href="'+g+'" target="_blank" rel="noopener" onclick="setTimeout(closeModal,300)">🗺️ Google Maps</a>'
+   +'<a class="btn big wz" href="'+w+'" target="_blank" rel="noopener" onclick="setTimeout(closeModal,300)">🚗 Waze</a>'
+   +'<button class="btn sec" onclick="closeModal()">Cancelar</button>');
+}
+async function deleteFarm(fid){
+  const f=findFarm(fid);if(!f)return;
+  if(!await confirmDialog('¿Eliminar la granja «'+f.name+'» y sus '+f.robots.length+' robots? Quedará en el historial y podrás restaurarla.','Eliminar','Cancelar',true))return;
+  db.farms=db.farms.filter(x=>x.id!==fid);
+  addLog('farm_delete','Granja eliminada: '+f.name+' ('+f.robots.length+' robots)',{kind:'farm',farm:f});
+  save();toast('Granja eliminada');go('#/');
+}
+
+/* ---------- robots ---------- */
+function openRobotModal(r,onSave){
+  const cur=r||{type:'Vector',version:'V1',nick:'',obs:'',installDate:'',status:'ok'};
+  const hasId=!!(r&&r.id);
+  showModal('<h2>'+(r?'Editar robot':'Añadir robot')+'</h2>'
+   +(hasId?'<label>ID único</label><div class="row"><input id="m-id" value="'+esc(r.id)+'" disabled><button class="btn sec" id="m-idbtn" style="width:auto;margin:0" onclick="unlockId()">Cambiar</button></div>':'')
+   +'<label>Robot</label><select id="m-type" onchange="fillVersions()">'+Object.keys(ROBOTS).map(t=>'<option'+(t===cur.type?' selected':'')+'>'+t+'</option>').join('')+'</select>'
+   +'<label>Versión</label><select id="m-ver"></select>'
+   +'<label>Apodo (opcional)</label><input id="m-nick" value="'+esc(cur.nick)+'" placeholder="p. ej. cangrejo">'
+   +'<label>Fecha de instalación (opcional)</label><input id="m-date" type="date" value="'+esc(cur.installDate)+'">'
+   +'<label>Estado</label><select id="m-st">'+Object.keys(STATUS).map(k=>'<option value="'+k+'"'+(k===cur.status?' selected':'')+'>'+STATUS[k].label+'</option>').join('')+'</select>'
+   +'<label>Observaciones</label><textarea id="m-obs">'+esc(cur.obs)+'</textarea>'
+   +'<div id="m-err" class="err"></div>'
+   +'<div class="row end"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn" onclick="submitRobot()">Guardar</button></div>');
+  modalCtx={onSave:onSave,robot:r};
+  fillVersions(cur.version);
+}
+function fillVersions(sel){
+  const t=$('m-type').value;
+  $('m-ver').innerHTML=ROBOTS[t].map(v=>'<option'+(v===sel?' selected':'')+'>'+v+'</option>').join('');
+}
+async function unlockId(){
+  if(await confirmDialog('¿Estás seguro de que quieres cambiar el ID de este robot? Se usa para identificarlo en su historial.','Sí, cambiar','No')){
+    $('m-id').disabled=false;$('m-id').focus();$('m-id').select();$('m-idbtn').style.display='none';
+  }
+}
+function submitRobot(){
+  const d={type:$('m-type').value,version:$('m-ver').value,nick:$('m-nick').value.trim(),installDate:$('m-date').value,status:$('m-st').value,obs:$('m-obs').value.trim()};
+  if($('m-id')){
+    const id=$('m-id').value.trim();
+    if(!id){$('m-err').textContent='El ID no puede estar vacío.';return;}
+    if(idExists(id,modalCtx.robot.uid)){$('m-err').textContent='Ese ID ya lo tiene otro robot.';return;}
+    d.id=id;
+  }
+  const cb=modalCtx.onSave;closeModal();cb(d);
+}
+function addRobotToFarm(fid){
+  const f=findFarm(fid);if(!f)return;
+  openRobotModal(null,d=>{
+    const r=Object.assign({uid:uid(),id:nextRobotId(),createdAt:Date.now()},d);
+    f.robots.push(r);
+    addLog('robot_add','Robot añadido: '+robotTitle(r)+' ('+r.id+') en '+f.name,{kind:'robot',farmId:f.id,farmName:f.name,robot:r});
+    save();toast('Robot añadido ('+r.id+')');viewFarm(fid);
+  });
+}
+function viewRobot(fid,ru){
+  const f=findFarm(fid),r=findRobot(f,ru);if(!r){go(f?'#/farm/'+fid:'#/');return;}
+  const a=ago(r.installDate);
+  setView('<div class="top"><button class="icon-btn" onclick="go(\'#/farm/'+f.id+'\')">←</button><h1>'+esc(robotTitle(r))+'</h1><button class="icon-btn" title="Editar" onclick="editRobot(\''+f.id+'\',\''+r.uid+'\')">✏️</button></div><div class="pad">'
+  +'<div class="card" style="text-align:center"><div class="rimg lg" style="margin:0 auto 8px">'+robotImg(r.type)+'</div><div class="fname">'+esc(robotTitle(r))+'</div><div class="mut">en '+esc(f.name)+'</div><div class="pill">'+dot(r.status,true)+STATUS[r.status].label+'</div></div>'
+  +'<div class="card"><div class="kv"><b>ID:</b> '+esc(r.id)+'</div><div class="kv"><b>Robot:</b> '+esc(r.type)+'</div><div class="kv"><b>Versión:</b> '+esc(r.version)+'</div>'
+  +'<div class="kv"><b>Apodo:</b> '+(esc(r.nick)||'—')+'</div>'
+  +'<div class="kv"><b>Instalación:</b> '+(r.installDate?fmtDate(r.installDate)+(a?' <span class="mut">('+a+')</span>':''):'—')+'</div>'
+  +'<div class="kv"><b>Observaciones:</b><br>'+(esc(r.obs).replace(/\n/g,'<br>')||'—')+'</div></div>'
+  +'<label>Estado</label><div class="seg">'+Object.keys(STATUS).map(k=>'<button class="'+(k===r.status?'on':'')+'" onclick="setStatus(\''+f.id+'\',\''+r.uid+'\',\''+k+'\')">'+dot(k)+' '+STATUS[k].label+'</button>').join('')+'</div>'
+  +'<button class="btn danger" style="margin-top:30px" onclick="deleteRobot(\''+f.id+'\',\''+r.uid+'\')">Eliminar robot</button></div>');
+}
+function editRobot(fid,ru){
+  const f=findFarm(fid),r=findRobot(f,ru);if(!r)return;
+  openRobotModal(r,d=>{
+    const before={},after={};
+    for(const k in d){if((r[k]==null?'':r[k])!==d[k]){before[k]=r[k]==null?'':r[k];after[k]=d[k];}}
+    if(!Object.keys(before).length)return;
+    Object.assign(r,d);
+    addLog('robot_edit','Robot editado: '+robotTitle(r)+' ('+r.id+') en '+f.name+' · cambios: '+Object.keys(before).map(k=>FIELD[k]).join(', '),{kind:'edit',before,after});
+    save();toast('Cambios guardados');viewRobot(fid,ru);
+  });
+}
+function setStatus(fid,ru,st){
+  const f=findFarm(fid),r=findRobot(f,ru);if(!r||r.status===st)return;
+  const old=r.status;r.status=st;
+  addLog('robot_status','Estado de '+robotTitle(r)+' ('+r.id+') en '+f.name+': '+STATUS[old].label+' → '+STATUS[st].label,null);
+  save();viewRobot(fid,ru);
+}
+async function deleteRobot(fid,ru){
+  const f=findFarm(fid),r=findRobot(f,ru);if(!r)return;
+  if(!await confirmDialog('¿Eliminar «'+robotTitle(r)+'» ('+r.id+')? Quedará en el historial y podrás restaurarlo.','Eliminar','Cancelar',true))return;
+  f.robots=f.robots.filter(x=>x.uid!==ru);
+  addLog('robot_delete','Robot eliminado: '+robotTitle(r)+' ('+r.id+') de '+f.name+' · estado: '+STATUS[r.status].label,{kind:'robot',farmId:f.id,farmName:f.name,robot:r});
+  save();toast('Robot eliminado');go('#/farm/'+fid);
+}
+
+/* ---------- historial ---------- */
+function robotSnap(r){
+  return '<div class="kv"><b>ID:</b> '+esc(r.id)+'</div><div class="kv"><b>Robot:</b> '+esc(r.type+' '+r.version)+(r.nick?' · '+esc(r.nick):'')+'</div>'
+   +'<div class="kv"><b>Instalación:</b> '+(fmtDate(r.installDate)||'—')+'</div><div class="kv"><b>Estado:</b> '+esc((STATUS[r.status]||{}).label)+'</div>'
+   +'<div class="kv"><b>Observaciones:</b> '+(esc(r.obs).replace(/\n/g,'<br>')||'—')+'</div>';
+}
+function snapHtml(s){
+  if(!s)return '';
+  if(s.kind==='farm'){const f=s.farm;
+    return '<div class="snap"><div class="kv"><b>Nombre:</b> '+esc(f.name)+'</div><div class="kv"><b>Pueblo:</b> '+(esc(f.town)||'—')+'</div>'
+     +'<div class="kv"><b>Ubicación:</b> '+(f.lat!=null?f.lat+', '+f.lng:'—')+'</div><div class="kv"><b>Observaciones:</b> '+(esc(f.obs).replace(/\n/g,'<br>')||'—')+'</div>'
+     +f.robots.map(r=>'<div class="sub"><b>'+esc(robotTitle(r))+'</b>'+robotSnap(r)+'</div>').join('')+'</div>';}
+  if(s.kind==='robot')return '<div class="snap"><div class="kv"><b>Granja:</b> '+esc(s.farmName)+'</div>'+robotSnap(s.robot)+'</div>';
+  if(s.kind==='edit')return '<div class="snap">'+Object.keys(s.before).map(k=>'<div class="kv"><b>'+FIELD[k]+':</b><br><s>'+(esc(fv(k,s.before[k]))||'—')+'</s><br>'+(esc(fv(k,s.after[k]))||'—')+'</div>').join('')+'</div>';
+  return '';
+}
+function viewHistory(){
+  setView('<div class="top"><button class="icon-btn" onclick="go(\'#/\')">←</button><h1>Historial</h1></div><div class="pad">'
+  +(db.log.length?db.log.map(e=>'<div class="card logrow"><div class="when">'+fmtTs(e.ts)+'</div><div>'+(ICON[e.action]||'')+' '+esc(e.text)+'</div>'
+    +(e.snapshot?'<details><summary>Ver detalles</summary>'+snapHtml(e.snapshot)+'</details>':'')
+    +((e.action==='farm_delete'||e.action==='robot_delete')?(e.restored?'<div class="hint">Ya restaurado</div>':'<button class="btn sec" onclick="restore(\''+e.id+'\')">♻️ Restaurar</button>'):'')
+    +'</div>').join(''):'<div class="card mut" style="text-align:center">Todavía no hay actividad.</div>')
+  +'</div>');
+}
+function restore(lid){
+  const e=db.log.find(x=>x.id===lid);if(!e||e.restored)return;
+  const s=e.snapshot;
+  if(e.action==='farm_delete'){
+    if(findFarm(s.farm.id)){toast('Esa granja ya existe');return;}
+    const f=clone(s.farm);
+    f.robots.forEach(r=>{if(idExists(r.id))r.id=nextRobotId();});
+    db.farms.push(f);addLog('restore','Granja restaurada: '+f.name,null);
+  }else if(e.action==='robot_delete'){
+    const f=findFarm(s.farmId);
+    if(!f){toast('Primero restaura la granja «'+s.farmName+'»');return;}
+    const r=clone(s.robot);
+    if(idExists(r.id))r.id=nextRobotId();
+    f.robots.push(r);addLog('restore','Robot restaurado: '+robotTitle(r)+' ('+r.id+') en '+f.name,null);
+  }
+  e.restored=true;save();viewHistory();toast('Restaurado');
+}
+
+/* ---------- copia de seguridad ---------- */
+function exportData(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='granjas-copia-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Copia exportada');
+}
+$('impfile').addEventListener('change',e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const rd=new FileReader();
+  rd.onload=async()=>{
+    let d;try{d=JSON.parse(rd.result);}catch(x){}
+    if(!d||!Array.isArray(d.farms)){toast('Archivo no válido');return;}
+    if(!await confirmDialog('Esto reemplazará todos los datos actuales por los del archivo ('+d.farms.length+' granjas). ¿Continuar?','Importar','Cancelar',true))return;
+    db=Object.assign({farms:[],log:[],nextRobot:1},d);addLog('data','Datos importados desde copia de seguridad',null);
+    save();toast('Datos importados');go('#/');route();
+  };
+  rd.readAsText(file);
+});
+
+/* ---------- granjas de prueba ---------- */
+function loadDemo(){
+  const D=[
+   {name:'Granja Valle de Mena',town:'Villagonzalo Pedernales (Burgos)',loc:'42.3396, -3.6330',obs:'Entrada por el camino de la derecha, portón verde. Avisar al llegar.',robots:[
+     {type:'Vector',version:'V2 Next',nick:'el grande',installDate:'2024-09-02',status:'ok',obs:'Cambiadas escobillas en octubre.'},
+     {type:'Collector',version:'V1',nick:'cangrejo',installDate:'2022-11-20',status:'standby',obs:'Hace ruido en la rueda trasera. Pendiente de revisar.'}]},
+   {name:'Ganadería El Carrión',town:'Saldaña (Palencia)',loc:'https://www.google.com/maps/place/Salda%C3%B1a/@42.5167,-4.7333,14z',obs:'Llamar antes al dueño. Wifi débil en la nave 2.',robots:[
+     {type:'Collector',version:'V2',nick:'',installDate:'2025-05-10',status:'ok',obs:''},
+     {type:'Vector',version:'V1',nick:'viejo',installDate:'2021-06-01',status:'stop',obs:'Parado por fallo de batería. Esperando recambio.'}]},
+   {name:'Granja La Montaña',town:'Torrelavega (Cantabria)',loc:'43.3494, -4.0477',obs:'',robots:[
+     {type:'Vector',version:'V2 Next',nick:'norte',installDate:'2026-01-20',status:'ok',obs:'Instalación reciente.'}]}
+  ];
+  const old=['Granja Casa Veiga','Ganadería El Prado','Granja San Isidro'];
+  db.farms=db.farms.filter(f=>!f.demo&&!old.includes(f.name));
+  D.forEach(x=>{
+    const p=parseLoc(x.loc);
+    const f={id:uid(),name:x.name,town:x.town,locText:x.loc,lat:p.lat,lng:p.lng,obs:x.obs,robots:[],createdAt:Date.now(),demo:true};
+    x.robots.forEach(r=>f.robots.push(Object.assign({uid:uid(),id:nextRobotId(),createdAt:Date.now()},r)));
+    db.farms.push(f);
+    addLog('farm_add','Granja de prueba añadida: '+f.name+' ('+f.robots.length+' robots)',{kind:'farm',farm:f});
+  });
+  save();toast('3 granjas de prueba cargadas');renderList();
+}
+
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+route();
+</script>
+</body>
+</html>
